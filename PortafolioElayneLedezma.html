@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Elayne Ledezma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ====== GENERALES ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #0d0d0f;
+      color: #eee;
+      line-height: 1.6;
+      transition: background 0.4s, color 0.4s;
+    }
+    h1, h2 {
+      font-weight: 800;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: #a259ff;
+      margin-top: 30px;
+      text-shadow: 0 0 8px rgba(162, 89, 255, 0.6);
+    }
+    section {
+      padding: 70px 20px;
+      max-width: 1000px;
+      margin: auto;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #2b0f4a, #6a11cb);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      z-index: 999;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+    }
+    nav .logo {
+      font-weight: 800;
+      color: white;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, transform 0.3s;
+    }
+    nav ul li a:hover {
+      color: #a259ff;
+      transform: scale(1.1);
+    }
+
+    /* ====== MENU RESPONSIVE ====== */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .menu-toggle div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: linear-gradient(135deg, #2b0f4a, #6a11cb);
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        gap: 15px;
+        display: none;
+        border-radius: 0 0 10px 10px;
+      }
+      nav ul.active {
+        display: flex;
+        animation: slideDown 0.4s ease-in-out;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+    @keyframes slideDown {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      text-align: center;
+      padding: 120px 20px 60px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      animation: fadeIn 1s ease-in-out;
+    }
+    header h1 {
+      font-size: 3rem;
+      text-shadow: 0px 0px 10px rgba(255,255,255,0.6);
+    }
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* ====== TARJETAS ====== */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(5px);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0px 8px 25px rgba(162, 89, 255, 0.5);
+    }
+
+    /* ====== LISTAS ====== */
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      padding: 10px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #a259ff;
+      border-radius: 6px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    ul li:hover {
+      background: rgba(162, 89, 255, 0.2);
+      transform: translateX(6px);
+    }
+
+    /* ====== BOTONES ====== */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .btn {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #a259ff, #6a11cb);
+      box-shadow: 0px 6px 20px rgba(162, 89, 255, 0.6);
+      transform: translateY(-4px);
+    }
+
+    /* ====== MODO CLARO/OSCURO ====== */
+    .light-theme {
+      background-color: #f9f9f9;
+      color: #111;
+    }
+    .light-theme header {
+      background: linear-gradient(135deg, #a259ff, #6a11cb);
+      color: white;
+    }
+    .light-theme nav {
+      background: linear-gradient(135deg, #a259ff, #6a11cb);
+    }
+    .light-theme ul li {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      background: #6a11cb;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    .theme-toggle:hover {
+      background: #a259ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Portafolio</div>
+    <ul id="menu">
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#personales">Personales</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- Botón cambio tema -->
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Modo</button>
+
+  <!-- Header -->
+  <header>
+    <h1>Elayne Ledezma</h1>
+    <p>Arquitecta de Proyecto | Estratega Creativa | Fundadora de Branding Alchemist</p>
+    <p>16 años</p>
+  </header>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <h2>🎯 Perfil Profesional</h2>
+    <div class="card">
+      <p>
+        Soy una joven estratégica, creativa y multitasking, apasionada por construir proyectos innovadores que conecten propósito con ejecución real. Próxima estudiante de Ingeniería en Inteligencia Artificial en la Universidad Nacional de las Ciencias Humberto Fernández Morán (UNC), y fundadora de Branding Alchemist, una marca enfocada en branding emocional y diseño estratégico. 
+        Me defino como una persona visionaria, proactiva y perfeccionista, con liderazgo nato y comunicación efectiva. 
+        Me encanta trabajar en equipo, aprender continuamente y transformar ideas en soluciones viables.
+      </p>
+    </div>
+  </section>
+
+  <!-- HABILIDADES PROFESIONALES -->
+  <section id="habilidades">
+    <h2>🛠️ Habilidades Profesionales</h2>
+    <ul>
+      <li>Estructuración de proyectos y modelos de negocio</li>
+      <li>Organización de equipos, definición de roles y planificación estratégica</li>
+      <li>Diseño de propuestas viables y escalables</li>
+      <li>Branding y diseño visual: identidad de marca, eslogan, narrativa visual</li>
+      <li>Manejo de herramientas: Canva, CapCut</li>
+      <li>Marketing digital: Google Ads, Meta Ads, SEO, Community Management</li>
+      <li>Herramientas de productividad: Trello, Notion, Asana, Airtable, Slack, Metricool</li>
+      <li>Oratoria y comunicación efectiva</li>
+    </ul>
+  </section>
+
+  <!-- HABILIDADES PERSONALES -->
+  <section id="personales">
+    <h2>💬 Habilidades Personales</h2>
+    <ul>
+      <li>Creatividad aplicada y pensamiento estratégico</li>
+      <li>Liderazgo colaborativo y comunicación clara</li>
+      <li>Perfeccionismo positivo y enfoque en resultados</li>
+      <li>Aprendizaje continuo y adaptabilidad</li>
+      <li>Inteligencia emocional y trabajo en equipo</li>
+    </ul>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <h2>📚 Formación Académica</h2>
+    <ul>
+      <li>Próxima estudiante de Ingeniería en Inteligencia Artificial – UNC</li>
+      <li>Fundamentos de Marketing Digital – Google (2023)</li>
+      <li>Community Manager (2024)</li>
+      <li>Google Ads, Meta Ads, SEO (2024)</li>
+      <li>Introducción a la Inteligencia Artificial con Python – Universidad de Harvard (2024)</li>
+      <li>Oratoria (2024)</li>
+      <li>Herramientas digitales para productividad (2024)</li>
+    </ul>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <h2>🚀 Experiencia Destacada</h2>
+    <ul>
+      <li><strong>Fundadora de Branding Alchemist (2025 – Actualidad):</strong> Desarrollo de identidad de marca, estrategia de comunicación y diseño visual.</li>
+      <li><strong>Oradora en conferencia educativa (2024):</strong> “La neurociencia en la educación y la ciencia del fracaso”.</li>
+      <li><strong>Proyecto turístico impulsado por IA (2025):</strong> Definición del modelo de negocio, estructura operativa y narrativa de marca.</li>
+    </ul>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>📬 Contacto</h2>
+    <div class="buttons">
+      <a href="mailto:elayneledezma000@gmail.com" class="btn">Correo</a>
+      <a href="https://www.instagram.com/ela_lg_?igsh=MTlvOHM0bGRyNGx4YQ==" target="_blank" class="btn">Instagram</a>
+    </div>
+  </section>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+    }
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
